@@ -49,7 +49,7 @@ export default function AuthModal({ mode, onClose, onSwitch }) {
       {/* Overlay */}
       <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.75)' }} onClick={onClose} />
 
-      {/* Modal box — centered, compact */}
+      {/* Modal box */}
       <div style={{ position:'relative', background:'#191919', borderRadius:'14px', width:'100%', maxWidth:'360px', zIndex:1, overflow:'hidden' }}>
 
         {/* CLOSE bar */}
@@ -62,14 +62,11 @@ export default function AuthModal({ mode, onClose, onSwitch }) {
         <div style={{ padding:'14px 20px 24px' }}>
           {/* Logo */}
           <div style={{ textAlign:'center', marginBottom:'18px' }}>
-            <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'7px', marginBottom:'3px' }}>
-              <div style={{ width:'30px', height:'30px', background:'rgba(255,255,255,0.1)', border:'2px solid rgba(255,255,255,0.25)', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center' }}>
-                <span style={{ fontFamily:'Cinzel,serif', fontWeight:'900', fontSize:'13px', color:'#fff' }}>Σ</span>
-              </div>
-              <span style={{ fontFamily:'Cinzel,serif', fontWeight:'900', fontSize:'20px', color:'#fff', letterSpacing:'1px' }}>
-                SIGMA<span style={{ color:'#ffe066' }}>777</span>
-              </span>
-            </div>
+            <img
+              src="https://res.cloudinary.com/dgzoyuo9q/image/upload/v1780368360/WhatsApp_Image_2026-06-01_at_6.09.39_AM__1_-removebg-preview_zszpf8.png"
+              alt="SIGMA777"
+              style={{ height:'60px', objectFit:'contain', display:'block', margin:'0 auto 6px' }}
+            />
             <div style={{ fontSize:'10px', color:'#444', letterSpacing:'1px' }}>www.sigma777.com</div>
           </div>
 
