@@ -65,7 +65,7 @@ export default function AuthModal({ mode, onClose, onSwitch }) {
             <img
               src="https://res.cloudinary.com/dgzoyuo9q/image/upload/v1780368360/WhatsApp_Image_2026-06-01_at_6.09.39_AM__1_-removebg-preview_zszpf8.png"
               alt="SIGMA777"
-              style={{ height:'85px', objectFit:'contain', display:'block', margin:'0 auto 6px' }}
+              style={{ height:'115px', objectFit:'contain', display:'block', margin:'0 auto 6px' }}
             />
             <div style={{ fontSize:'10px', color:'#444', letterSpacing:'1px' }}>www.sigma777.com</div>
           </div>
