@@ -25,78 +25,77 @@ export default function Header({ isMobile, onLoginClick, onSignupClick }) {
       position: 'fixed',
       top: 0, left: 0, right: 0,
       height: 'var(--header-height)',
-      background: '#0078d4',
+      background: '#2a1e00',
+      borderBottom: '1px solid #3a2800',
       display: 'flex',
       alignItems: 'center',
-      padding: '0 12px',
+      padding: '0 14px',
       zIndex: 1100,
-      gap: '10px',
+      gap: '16px',
     }}>
 
       {/* Logo */}
-      <Link to="/" style={{ textDecoration:'none', flexShrink:0, display:'flex', alignItems:'center', gap:'4px' }}>
-        <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-start', lineHeight:1.1 }}>
-          <div style={{ display:'flex', alignItems:'center', gap:'3px' }}>
-            <span style={{ color:'#fff', fontWeight:'900', fontSize: isMobile?'15px':'20px', fontFamily:'Arial Black,sans-serif', letterSpacing:'1px', textTransform:'uppercase' }}>DIAMOND</span>
-          </div>
-          <div style={{ display:'flex', alignItems:'center', gap:'3px' }}>
-            <span style={{ color:'#fff', fontWeight:'900', fontSize: isMobile?'15px':'20px', fontFamily:'Arial Black,sans-serif', letterSpacing:'1px', textTransform:'uppercase' }}>EXCH</span>
-            {/* Diamond icons */}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" opacity="0.9">
-              <path d="M12 2L2 9l10 13L22 9z"/>
-            </svg>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" opacity="0.7">
-              <path d="M12 2L2 9l10 13L22 9z"/>
-            </svg>
-            <span style={{ color:'#fff', fontWeight:'900', fontSize: isMobile?'18px':'24px', fontFamily:'Arial Black,sans-serif' }}>99</span>
-          </div>
-        </div>
+      <Link to="/" style={{ display:'flex', alignItems:'center', flexShrink:0, textDecoration:'none', gap:'2px' }}>
+        <span style={{ fontFamily:'Georgia,serif', fontWeight:'900', fontSize: isMobile?'17px':'21px', color:'#c9a84c', letterSpacing:'-0.5px', textTransform:'uppercase', textShadow:'0 0 14px rgba(201,168,76,0.5)' }}>
+          MAHADEV<span style={{ fontSize: isMobile?'11px':'13px', verticalAlign:'super' }}>247</span>
+        </span>
       </Link>
 
-      {/* Spacer */}
-      <div style={{ flex:1 }} />
+      {/* Nav tabs — always visible, even mobile */}
+      <nav style={{ display:'flex', alignItems:'center', gap:'2px', flex:1, overflowX:'auto', scrollbarWidth:'none' }}>
+        {navTabs.map((tab, i) => {
+          const isActive = tab.path && location.pathname === tab.path
+          return (
+            <button key={i} onClick={() => handleTab(tab)}
+              style={{
+                flexShrink: 0,
+                padding: isMobile ? '5px 10px' : '5px 16px',
+                background: isActive ? '#c9a84c' : 'transparent',
+                border: 'none',
+                borderRadius: '20px',
+                color: isActive ? '#111' : '#bbb',
+                fontWeight: isActive ? '700' : '500',
+                fontSize: isMobile ? '11px' : '13px',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                transition: 'all 0.15s',
+              }}
+              onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = '#fff' }}
+              onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = '#bbb' }}
+            >
+              {tab.label}
+            </button>
+          )
+        })}
+      </nav>
 
-      {/* Right side */}
-      <div style={{ display:'flex', alignItems:'center', gap: isMobile?'6px':'12px', flexShrink:0 }}>
-
-        {/* Rules */}
-        {!isMobile && (
-          <button onClick={() => navigate('/terms')}
-            style={{ background:'none', border:'none', color:'#fff', fontSize:'12px', fontWeight:'600', cursor:'pointer', display:'flex', flexDirection:'column', alignItems:'center', gap:'1px' }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>Rules</span>
-          </button>
-        )}
-
-        {/* Download APK */}
-        {!isMobile && (
-          <button style={{ background:'none', border:'none', color:'#fff', fontSize:'12px', fontWeight:'600', cursor:'pointer', display:'flex', alignItems:'center', gap:'4px' }}>
-            <span>Download Apk</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 9l10 13L22 9z"/></svg>
-          </button>
-        )}
-
+      {/* Right */}
+      <div style={{ display:'flex', alignItems:'center', gap:'6px', flexShrink:0 }}>
         {user ? (
           <>
-            {/* Balance */}
-            <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'1px' }}>
-              <span style={{ color:'#fff', fontSize:'12px', fontWeight:'700' }}>Balance:{Number(balance||0).toFixed(0)}</span>
-              <span style={{ color:'rgba(255,255,255,0.8)', fontSize:'11px' }}>Exp:0</span>
+            <div onClick={() => navigate('/account')}
+              style={{ display:'flex', alignItems:'center', gap:'4px', background:'rgba(201,168,76,0.15)', border:'1px solid rgba(201,168,76,0.4)', borderRadius:'20px', padding:'3px 10px', cursor:'pointer' }}>
+              <span style={{ fontSize:'11px' }}>🪙</span>
+              <span style={{ color:'#c9a84c', fontWeight:'800', fontSize:'12px' }}>CI {Number(balance||0).toLocaleString()}</span>
             </div>
-            <button onClick={() => navigate('/account')}
-              style={{ background:'rgba(255,255,255,0.2)', border:'1px solid rgba(255,255,255,0.4)', color:'#fff', padding:'4px 10px', borderRadius:'4px', fontSize:'12px', fontWeight:'600', cursor:'pointer' }}>
-              {user.username}
-            </button>
             <button onClick={logout}
-              style={{ background:'rgba(255,255,255,0.15)', border:'1px solid rgba(255,255,255,0.3)', color:'#fff', padding:'4px 8px', borderRadius:'4px', fontSize:'11px', cursor:'pointer' }}>
-              ⬅
+              style={{ background:'transparent', border:'1px solid #444', color:'#ccc', padding:'4px 12px', borderRadius:'20px', fontSize:'12px', cursor:'pointer' }}>
+              {isMobile ? '⬅' : 'Logout'}
             </button>
           </>
         ) : (
-          <button onClick={onLoginClick}
-            style={{ background:'rgba(255,255,255,0.2)', border:'1px solid rgba(255,255,255,0.5)', color:'#fff', padding:'5px 16px', borderRadius:'4px', fontSize:'13px', fontWeight:'700', cursor:'pointer', whiteSpace:'nowrap' }}>
-            Login
-          </button>
+          <>
+            <button onClick={onLoginClick}
+              style={{ background:'transparent', border:'1px solid #c9a84c', color:'#c9a84c', padding:'5px 16px', borderRadius:'20px', fontSize:'13px', fontWeight:'600', cursor:'pointer', whiteSpace:'nowrap' }}>
+              Login
+            </button>
+            {!isMobile && (
+              <button onClick={onSignupClick}
+                style={{ background:'#c9a84c', border:'none', color:'#111', padding:'5px 16px', borderRadius:'20px', fontSize:'13px', fontWeight:'700', cursor:'pointer', whiteSpace:'nowrap' }}>
+                Sign Up
+              </button>
+            )}
+          </>
         )}
       </div>
     </header>
