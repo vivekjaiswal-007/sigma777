@@ -23,7 +23,8 @@ export default function Login() {
     <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'var(--bg-primary)', backgroundImage:'radial-gradient(ellipse at 20% 20%, rgba(224,48,48,0.07) 0%, transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(180,20,20,0.05) 0%, transparent 50%)', padding:'16px' }}>
       <div style={{ width:'100%', maxWidth:'380px' }}>
         <div style={{ textAlign:'center', marginBottom:'24px' }}>
-          <img src="https://res.cloudinary.com/dgzoyuo9q/image/upload/v1780368360/WhatsApp_Image_2026-06-01_at_6.09.39_AM__1_-removebg-preview_zszpf8.png" alt="SIGMA777" style={{ height:'52px', objectFit:'contain', display:'block', margin:'0 auto 12px' }} />
+          <div style={{ width:'60px', height:'60px', background:'linear-gradient(135deg,#c91818,#ff4040)', borderRadius:'16px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'28px', margin:'0 auto 12px', boxShadow:'0 0 28px rgba(220,30,30,0.4)', color:'#fff', fontWeight:'900', fontFamily:'Cinzel,serif' }}>Σ</div>
+          <div className="sigma-logo-text" style={{ fontSize:'24px' }}>SIGMA<span style={{ WebkitTextFillColor:'#ff6b00' }}>777</span></div>
           <p style={{ color:'var(--text-secondary)', fontSize:'13px', marginTop:'5px' }}>Welcome back, player 🎮</p>
         </div>
         <div style={{ background:'var(--bg-card)', border:'1px solid rgba(224,48,48,0.18)', borderRadius:'16px', padding:'26px', boxShadow:'0 20px 60px rgba(0,0,0,0.5)' }}>
