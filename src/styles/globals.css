@@ -168,6 +168,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .app-main {
   flex: 1;
   padding: 16px;
+  min-height: calc(100vh - var(--header-height));
   overflow-x: hidden;
   transition: margin-left 0.28s ease;
 }

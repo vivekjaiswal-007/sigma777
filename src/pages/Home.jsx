@@ -287,33 +287,36 @@ function LiveRow({ label, games, onPlay, launchingGame }) {
   )
 }
 
-function LuckySportEmbed() {
-  const [url, setUrl] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
-
-  useEffect(function() {
-    api.post('/live-casino/launch', { game_uid: '7004', language: 'hi', currency_code: 'INR' })
-      .then(function(r) {
-        if (r.data.success && r.data.gameUrl) setUrl(r.data.gameUrl)
-        else setError(true)
-        setLoading(false)
-      })
-      .catch(function() { setError(true); setLoading(false) })
-  }, [])
-
-  if (error) return null
-  if (loading) return null
-
+function TopMatches({ onLaunch, user, gameUrl }) {
   return (
     <section style={{ marginBottom:'20px' }}>
-      <div style={{ marginBottom:'8px', display:'flex', alignItems:'center', gap:'8px' }}>
-        <div style={{ width:8, height:8, borderRadius:'50%', background:'#ff4444', animation:'pulse 1.4s infinite' }} />
-        <span style={{ fontSize:'13px', fontWeight:'700', color:'#ddd' }}>🏏 Live Sports Betting</span>
+      <div style={{ borderBottom:'1px solid #3a2800', paddingBottom:'8px', marginBottom:'12px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+        <h2 style={{ fontSize:'14px', fontWeight:'900', color:'#fff', textTransform:'uppercase', letterSpacing:'1px', margin:0, fontStyle:'italic' }}>
+          🔴 TOP MATCHES
+        </h2>
+        <button onClick={onLaunch} style={{ background:'#c9a84c', border:'none', color:'#111', fontSize:'11px', fontWeight:'700', padding:'4px 12px', borderRadius:'20px', cursor:'pointer' }}>
+          View All →
+        </button>
       </div>
-      <div style={{ borderRadius:'12px', overflow:'hidden', border:'1px solid #3a2800' }}>
-        <iframe src={url} style={{ width:'100%', height:'500px', border:'none', display:'block' }} allow="autoplay; fullscreen" title="Live Sports" />
-      </div>
+      {gameUrl ? (
+        <div style={{ borderRadius:'12px', overflow:'hidden', border:'1px solid #3a2800', height:'400px' }}>
+          <iframe src={gameUrl} style={{ width:'100%', height:'100%', border:'none' }} allow="autoplay; fullscreen" title="Live Sports" />
+        </div>
+      ) : (
+        <div onClick={onLaunch} style={{ background:'linear-gradient(135deg,#1a0d00,#2a1400)', borderRadius:'12px', padding:'24px', textAlign:'center', cursor:'pointer', border:'1px solid #3a2800' }}
+          onMouseEnter={e => e.currentTarget.style.borderColor='#c9a84c'}
+          onMouseLeave={e => e.currentTarget.style.borderColor='#3a2800'}
+        >
+          <div style={{ fontSize:'36px', marginBottom:'10px' }}>🏏</div>
+          <div style={{ color:'#fff', fontWeight:'700', fontSize:'16px', marginBottom:'6px' }}>Live Sports Betting</div>
+          <div style={{ color:'#888', fontSize:'12px', marginBottom:'14px' }}>Cricket • Football • Tennis • Basketball</div>
+          <div style={{ display:'inline-flex', alignItems:'center', gap:'6px', background:'#c9a84c', color:'#111', fontWeight:'800', fontSize:'13px', padding:'8px 20px', borderRadius:'20px' }}>
+            <span style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#e53935', display:'inline-block', animation:'blink 1s infinite' }}/>
+            {user ? 'Open Live Betting' : 'Login to Bet'}
+          </div>
+          <style>{`@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}`}</style>
+        </div>
+      )}
     </section>
   )
 }
@@ -429,16 +432,16 @@ export default function Home() {
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px', marginBottom:'16px' }}>
         {/* Casino Card */}
         <div onClick={() => navigate('/live-casino')}
-          style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer' }}>
+          style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer', position:'relative', minHeight:'200px' }}>
           <img src="https://res.cloudinary.com/dblqd29s3/image/upload/v1779935399/banner__b60da0af-8c10-4ed6-bacf-469a95279493_gss8fo.webp"
-            alt="Casino" style={{ width:'100%', height:'auto', display:'block' }} />
+            alt="Casino" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block', minHeight:'200px' }} />
         </div>
 
         {/* Sports Card */}
         <div onClick={() => window.dispatchEvent(new CustomEvent('launch-cricket'))}
-          style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer' }}>
+          style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer', position:'relative', minHeight:'200px' }}>
           <img src="https://res.cloudinary.com/dblqd29s3/image/upload/v1779935399/banner__dd023389-11bc-4599-91aa-8115fafaa346_bqoyll.webp"
-            alt="Sports" style={{ width:'100%', height:'auto', display:'block' }} />
+            alt="Sports" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block', minHeight:'200px' }} />
         </div>
       </div>
 
@@ -446,17 +449,17 @@ export default function Home() {
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px', marginBottom:'16px' }}>
         <div style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer' }} onClick={() => navigate('/live-casino')}>
           <img src="https://res.cloudinary.com/dblqd29s3/image/upload/v1779935534/download_1_oujczg.webp"
-            alt="Video 1" style={{ width:'100%', height:'160px', objectFit:'cover', display:'block' }} />
+            alt="Video 1" style={{ width:'100%', display:'block', objectFit:'cover' }} />
         </div>
         <div style={{ borderRadius:'12px', overflow:'hidden', cursor:'pointer' }} onClick={() => window.dispatchEvent(new CustomEvent('launch-cricket'))}>
           <img src="https://res.cloudinary.com/dblqd29s3/image/upload/v1779935534/download_g3qc8w.webp"
-            alt="Video 2" style={{ width:'100%', height:'160px', objectFit:'cover', display:'block' }} />
+            alt="Video 2" style={{ width:'100%', display:'block', objectFit:'cover' }} />
         </div>
       </div>
 
 
-      {/* TOP MATCHES — LuckySports Live */}
-      {user && <LuckySportEmbed />}
+      {/* TOP MATCHES */}
+      <TopMatches onLaunch={launchCricket} user={user} gameUrl={cricketUrl} />
 
       {/* NEW LAUNCH ROW */}
       {liveGames.length > 0 && (() => {
@@ -495,7 +498,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* RECOMMENDED GAMES */}
+      {liveGames.length > 0 && (
+        <LiveRow label="RECOMMENDED GAMES" games={filterGames(liveGames).find(r=>r.label==='Dragon Tiger')?.games || liveGames.slice(0,15)} onPlay={launchGame} launchingGame={launchingGame} />
+      )}
 
+      {/* LIVE CASINO GAMES */}
+      {liveGames.length > 0 && (
+        <LiveRow label="LIVE CASINO GAMES" games={filterGames(liveGames).find(r=>r.label==='Teen Patti')?.games || liveGames.slice(15,30)} onPlay={launchGame} launchingGame={launchingGame} />
+      )}
+
+      {/* SLOTS */}
+      {liveGames.length > 0 && (
+        <LiveRow label="SLOTS" games={filterGames(liveGames).find(r=>r.label==='Other')?.games || liveGames.slice(30,45)} onPlay={launchGame} launchingGame={launchingGame} />
+      )}
 
       {/* CASINO LOBBY */}
       {liveGames.length > 0 && (
@@ -516,7 +532,7 @@ function LiveSportsEmbed() {
       .catch(() => { setErr(true); setLoading(false) })
   }, [])
   if (err || !url) return null
-  if (loading) return null
+  if (loading) return <div style={{ height:'160px', background:'var(--bg-card)', borderRadius:'10px', display:'flex', alignItems:'center', justifyContent:'center', color:'var(--text-muted)', fontSize:'13px', marginBottom:'18px' }}>⏳ Loading...</div>
   return (
     <section style={{ marginBottom:'18px' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'8px' }}>

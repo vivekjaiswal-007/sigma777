@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
-    <footer style={{ marginTop: '0', borderTop: '1px solid #2a1e00' }}>
+    <footer style={{ marginTop: '40px', borderTop: '1px solid #2a1e00' }}>
 
       {/* Safety Section */}
       <div style={{ padding: '24px 20px', background: '#2a1e00', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
