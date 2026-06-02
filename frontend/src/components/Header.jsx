@@ -38,13 +38,12 @@ export default function Header({ onMobileMenuClick, isMobile, onLoginClick, onSi
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
           </button>
         )}
-        <Link to="/" style={{ display:'flex', alignItems:'center', gap:'6px', flexShrink:0 }}>
-          <div style={{ width:'24px', height:'24px', background:'rgba(255,255,255,0.12)', border:'1.5px solid rgba(255,255,255,0.35)', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-            <span style={{ fontFamily:'Cinzel,serif', fontWeight:'900', fontSize:'11px', color:'#fff' }}>Σ</span>
-          </div>
-          <span style={{ fontFamily:'Cinzel,serif', fontWeight:'900', fontSize: isMobile?'13px':'15px', color:'#fff', letterSpacing:'1px' }}>
-            SIGMA<span style={{ color:'#ffe066' }}>777</span>
-          </span>
+        <Link to="/" style={{ display:'flex', alignItems:'center', flexShrink:0 }}>
+          <img
+            src="https://res.cloudinary.com/dgzoyuo9q/image/upload/v1780368360/WhatsApp_Image_2026-06-01_at_6.09.39_AM__1_-removebg-preview_zszpf8.png"
+            alt="SIGMA777"
+            style={{ height: isMobile ? '32px' : '42px', display:'block', objectFit:'contain' }}
+          />
         </Link>
       </div>
 
@@ -59,7 +58,7 @@ export default function Header({ onMobileMenuClick, isMobile, onLoginClick, onSi
 
         {user ? (
           <>
-            {/* Balance chip — Mahaling777 style */}
+            {/* Balance chip */}
             <div onClick={() => navigate('/dashboard')} style={{ display:'flex', alignItems:'center', gap:'5px', background:'rgba(0,0,0,0.35)', border:'1px solid rgba(255,255,255,0.2)', borderRadius:'6px', padding:'3px 10px', cursor:'pointer', flexShrink:0 }}>
               <span style={{ fontSize:'12px' }}>🪙</span>
               <span style={{ color:'#ffe066', fontWeight:'800', fontSize:'12px' }}>CI {Number(balance||0).toLocaleString()}</span>
