@@ -1,142 +1,65 @@
-import React, { useEffect } from 'react'
-import Footer from './components/Footer'
-import Terms from './pages/Terms'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { useStore } from './store/useStore'
-import Layout from './components/Layout'
-import Home from './pages/Home'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useStore } from '../store/useStore'
+import toast from 'react-hot-toast'
 
+export default function Signup() {
+  const navigate = useNavigate()
+  const { signup, isLoading } = useStore()
+  const [username, setUsername] = useState('')
+  const [emailOrPhone, setEmailOrPhone] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPass, setShowPass] = useState(false)
 
-import ForgotPassword from './pages/ForgotPassword'
-import KenoGame from './games/KenoGame'
-import CoinFlip from './games/CoinFlip'
-import NumberGuess from './games/NumberGuess'
-import CrashBall from './games/CrashBall'
-import WheelOfFortune from './games/WheelOfFortune'
-import ScratchCard from './games/ScratchCard'
-import RockPaperScissors from './games/RockPaperScissors'
-import LimboGame from './games/LimboGame'
-import VideoPoker from './games/VideoPoker'
-import HiloCard from './games/HiloCard'
-import BallDrop from './games/BallDrop'
-import HotCold from './games/HotCold'
-import Lucky7s from './games/Lucky7s'
-import WarGame from './games/WarGame'
-import BlackjackSwitch from './games/BlackjackSwitch'
-import DiceBattle from './games/DiceBattle'
-import ThreeCardPoker from './games/ThreeCardPoker'
-import MiniBaccarat from './games/MiniBaccarat'
-import PenaltyShootout from './games/PenaltyShootout'
-import WhatsAppButton from './components/WhatsAppButton'
-import Dashboard from './pages/Dashboard'
-import GameLobby from './pages/GameLobby'
-import LiveCasino from './pages/LiveCasino'
-import AllGames from './pages/AllGames'
+  const isPhone = /^[6-9]\d{9}$/.test(emailOrPhone)
+  const isEmail = /^\S+@\S+\.\S+$/.test(emailOrPhone)
+  const contactValid = isPhone || isEmail
 
-// Games — default imports via re-export wrappers
-import AviatorGame from './games/AviatorGame'
-import CrashRocket from './games/CrashRocket'
-import ColorPrediction from './games/ColorPrediction'
-import RouletteGame from './games/RouletteGame'
-import SlotMachine from './games/SlotMachine'
-import LuckyWheel from './games/LuckyWheel'
-import MinesGame from './games/MinesGame'
-import PlinkoGame from './games/PlinkoGame'
-import ChickenRoad from './games/ChickenRoad'
-import SicBoGame from './games/SicBoGame'
-
-// Games from BlackjackGame.jsx — via re-export wrappers (all default imports)
-import BlackjackGame from './games/BlackjackGame'
-import BaccaratGame from './games/BaccaratGame'
-import TeenPattiGame from './games/TeenPattiGame'
-import AndarBahar from './games/AndarBahar'
-import GameWrapper from './components/GameWrapper'
-import ESports from './pages/ESports'
-import PlayerBattle from './pages/PlayerBattle'
-import AccountPage from './pages/AccountPage'
-import CategoryGames from './pages/CategoryGames'
-import DragonTiger from './games/DragonTiger'
-import PokerGame from './games/PokerGame'
-import TowerGame from './games/TowerGame'
-
-// Games from DiceGame.jsx — via re-export wrappers (all default imports)
-import DiceGame from './games/DiceGame'
-import HiLoGame from './games/HiLoGame'
-import SpinWin from './games/SpinWin'
-
-const ProtectedRoute = ({ children }) => {
-  const { user } = useStore()
-  if (!user) return <Navigate to="/" replace />
-  return children
-}
-
-export default function App() {
-  const { user, fetchBalance } = useStore()
-
-  useEffect(() => {
-    if (user) fetchBalance()
-  }, [user])
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!username.trim()) return toast.error('Username daalo')
+    if (!contactValid) return toast.error('Valid email ya 10-digit mobile daalo')
+    if (password.length < 6) return toast.error('Password kam se kam 6 characters ka hona chahiye')
+    const res = await signup(username.trim(), emailOrPhone.trim(), password)
+    if (res.success) { toast.success('🎉 Account ban gaya! 1000 free coins mile!'); navigate('/') }
+    else toast.error(res.error)
+  }
 
   return (
-    <>
-    <Routes>
-      <Route path="/terms" element={<Terms />} />
-        <Route path="/login" element={<Navigate to="/" replace />} />
-      <Route path="/signup" element={<Navigate to="/" replace />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="lobby" element={<GameLobby />} />
-        <Route path="live-casino" element={<LiveCasino />} />
-        <Route path="live-casino/return" element={<LiveCasino />} />
-        <Route path="e-sports" element={<ESports />} />
-        <Route path="player-battle" element={<PlayerBattle />} />
-        <Route path="account" element={<AccountPage />} />
-        <Route path="category/:category" element={<CategoryGames />} />
-        <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="games/aviator" element={<ProtectedRoute><GameWrapper><AviatorGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/crash-rocket" element={<ProtectedRoute><GameWrapper><CrashRocket /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/color-prediction" element={<ProtectedRoute><GameWrapper><ColorPrediction /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/roulette" element={<ProtectedRoute><GameWrapper><RouletteGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/blackjack" element={<ProtectedRoute><GameWrapper><BlackjackGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/baccarat" element={<ProtectedRoute><GameWrapper><BaccaratGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/teen-patti" element={<ProtectedRoute><GameWrapper><TeenPattiGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/andar-bahar" element={<ProtectedRoute><GameWrapper><AndarBahar /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/poker" element={<ProtectedRoute><GameWrapper><PokerGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/slots" element={<ProtectedRoute><GameWrapper><SlotMachine /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/dragon-tiger" element={<ProtectedRoute><GameWrapper><DragonTiger /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/sic-bo" element={<ProtectedRoute><GameWrapper><SicBoGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/dice" element={<ProtectedRoute><GameWrapper><DiceGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/lucky-wheel" element={<ProtectedRoute><GameWrapper><LuckyWheel /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/mines" element={<ProtectedRoute><GameWrapper><MinesGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/plinko" element={<ProtectedRoute><GameWrapper><PlinkoGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/chicken-road" element={<ProtectedRoute><GameWrapper><ChickenRoad /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/tower" element={<ProtectedRoute><GameWrapper><TowerGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/hi-lo" element={<ProtectedRoute><GameWrapper><HiLoGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/spin-win" element={<ProtectedRoute><GameWrapper><SpinWin /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/keno" element={<ProtectedRoute><GameWrapper><KenoGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/coin-flip" element={<ProtectedRoute><GameWrapper><CoinFlip /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/number-guess" element={<ProtectedRoute><GameWrapper><NumberGuess /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/crash-ball" element={<ProtectedRoute><GameWrapper><CrashBall /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/wheel-fortune" element={<ProtectedRoute><GameWrapper><WheelOfFortune /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/scratch-card" element={<ProtectedRoute><GameWrapper><ScratchCard /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/rps" element={<ProtectedRoute><GameWrapper><RockPaperScissors /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/limbo" element={<ProtectedRoute><GameWrapper><LimboGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/video-poker" element={<ProtectedRoute><GameWrapper><VideoPoker /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/hilo-card" element={<ProtectedRoute><GameWrapper><HiloCard /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/ball-drop" element={<ProtectedRoute><GameWrapper><BallDrop /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/hot-cold" element={<ProtectedRoute><GameWrapper><HotCold /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/lucky-7s" element={<ProtectedRoute><GameWrapper><Lucky7s /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/war" element={<ProtectedRoute><GameWrapper><WarGame /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/blackjack-switch" element={<ProtectedRoute><GameWrapper><BlackjackSwitch /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/dice-battle" element={<ProtectedRoute><GameWrapper><DiceBattle /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/three-card-poker" element={<ProtectedRoute><GameWrapper><ThreeCardPoker /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/mini-baccarat" element={<ProtectedRoute><GameWrapper><MiniBaccarat /></GameWrapper></ProtectedRoute>} />
-        <Route path="games/penalty" element={<ProtectedRoute><GameWrapper><PenaltyShootout /></GameWrapper></ProtectedRoute>} />
-      </Route>
-    </Routes>
-    <Footer />
-    <WhatsAppButton />
-    </>
+    <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'var(--bg-primary)', backgroundImage:'radial-gradient(ellipse at 20% 20%, rgba(224,48,48,0.07) 0%, transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(180,20,20,0.05) 0%, transparent 50%)', padding:'16px' }}>
+      <div style={{ width:'100%', maxWidth:'380px' }}>
+        <div style={{ textAlign:'center', marginBottom:'24px' }}>
+          <img src="https://res.cloudinary.com/dgzoyuo9q/image/upload/v1780368360/WhatsApp_Image_2026-06-01_at_6.09.39_AM__1_-removebg-preview_zszpf8.png" alt="SIGMA777" style={{ height:'52px', objectFit:'contain', display:'block', margin:'0 auto 12px' }} />
+          <p style={{ color:'var(--text-secondary)', fontSize:'13px', marginTop:'5px' }}>Get <span style={{ color:'var(--primary)', fontWeight:'700' }}>1,000 free coins</span> instantly!</p>
+        </div>
+        <div style={{ background:'var(--bg-card)', border:'1px solid rgba(224,48,48,0.18)', borderRadius:'16px', padding:'26px', boxShadow:'0 20px 60px rgba(0,0,0,0.5)' }}>
+          <form onSubmit={handleSubmit} style={{ display:'flex', flexDirection:'column', gap:'13px' }}>
+            <div>
+              <label style={{ display:'block', color:'var(--text-secondary)', fontSize:'11px', fontWeight:'600', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.5px' }}>Username</label>
+              <input className="inp" type="text" value={username} onChange={e=>setUsername(e.target.value)} required placeholder="CasinoKing123" />
+            </div>
+            <div>
+              <label style={{ display:'block', color:'var(--text-secondary)', fontSize:'11px', fontWeight:'600', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.5px' }}>Email or Mobile</label>
+              <input className="inp" type="text" value={emailOrPhone} onChange={e=>setEmailOrPhone(e.target.value)} required placeholder="email@example.com or 9876543210"
+                style={{ borderColor: emailOrPhone && !contactValid ? 'var(--red)' : undefined }} />
+              {emailOrPhone && !contactValid && <div style={{ fontSize:'11px', color:'var(--red)', marginTop:'3px' }}>⚠️ Valid email ya 10-digit mobile daalo</div>}
+            </div>
+            <div>
+              <label style={{ display:'block', color:'var(--text-secondary)', fontSize:'11px', fontWeight:'600', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.5px' }}>Password</label>
+              <div style={{ position:'relative' }}>
+                <input className="inp" type={showPass?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} required placeholder="Min 6 characters" style={{ paddingRight:'44px' }} />
+                <button type="button" onClick={()=>setShowPass(!showPass)} style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'var(--text-muted)', cursor:'pointer', fontSize:'16px' }}>{showPass?'🙈':'👁️'}</button>
+              </div>
+            </div>
+            <button type="submit" className="btn-primary" disabled={isLoading || !contactValid} style={{ width:'100%', padding:'13px', fontSize:'15px', marginTop:'2px' }}>
+              {isLoading ? '⏳ Creating...' : '🎮 CREATE ACCOUNT'}
+            </button>
+          </form>
+          <p style={{ textAlign:'center', marginTop:'14px', color:'var(--text-secondary)', fontSize:'13px' }}>
+            Already have account? <Link to="/login" style={{ color:'var(--primary)', fontWeight:'600' }}>Login →</Link>
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
